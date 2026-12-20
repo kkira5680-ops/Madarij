@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مَداريج — قراية وQCM</title>
+<meta name="claude:search" content="موقع تعليمي مغربي بالعربية فيه دروس وأسئلة QCM فالمحاسبة والقانون والمعلوماتية، مع نقط وتحديات يومية وشواهد تشجيعية، مناسب لكل الأعمار.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0ece0; --ink:#1f2a3c; --green:#1f3b57; --green2:#3a6ea5;
+  --gold:#c6922f; --card:#fffcf4; --line:#ddd2b0; --ok:#2f6f4f; --bad:#a63d3d;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1620; --ink:#e9edf1; --green:#2d5578; --green2:#6fa8dc;
+    --gold:#d9ad5a; --card:#16222c; --line:#2a3c4a; --ok:#4b9a6f; --bad:#e08080;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1620; --ink:#e9edf1; --green:#2d5578; --green2:#6fa8dc;
+  --gold:#d9ad5a; --card:#16222c; --line:#2a3c4a; --ok:#4b9a6f; --bad:#e08080;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  background-image:
+    linear-gradient(45deg, var(--line) 1px, transparent 1px),
+    linear-gradient(-45deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:5;
+  background:var(--green); color:#fdf8ec; padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:4px solid var(--gold);
+  background-image: linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 16px);
+  background-repeat:repeat-x; background-position:bottom; background-size:16px 4px;
+}
+header h1{font-family:'Amiri',serif; font-size:24px; margin:0}
+header span{font-size:13px; opacity:.85}
+main{max-width:640px; margin:0 auto; padding:18px 16px 60px}
+.grid{display:grid; gap:14px; grid-template-columns:1fr 1fr}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:4px;
+  padding:16px; cursor:pointer; transition:transform .15s;
+  box-shadow:4px 4px 0 var(--line);
+}
+.card:active{transform:translateY(2px); box-shadow:2px 2px 0 var(--line)}
+.card h3{margin:0 0 6px; font-size:18px; font-family:'Amiri',serif}
+.card p{margin:0; font-size:13px; opacity:.75}
+.topbar{display:flex; gap:10px; margin-bottom:16px; font-size:13px}
+.pill{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px}
+.pill b{color:var(--gold)}
+.lesson{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:18px; line-height:2}
+.lesson h2{font-family:'Amiri',serif; margin-top:0}
+button{
+  font:inherit; border:none; border-radius:4px; padding:12px 18px;
+  background:var(--green); color:#fdf8ec; cursor:pointer;
+}
+button.ghost{background:transparent; color:var(--green); border:1px solid var(--green)}
+:root[data-theme="dark"] button.ghost, @media (prefers-color-scheme:dark){button.ghost{color:var(--green)}}
+.row{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.qwrap{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:18px}
+.opt{
+  display:block; width:100%; text-align:right; background:var(--bg);
+  border:1px solid var(--line); border-radius:4px; padding:12px 14px;
+  margin:8px 0; cursor:pointer; color:var(--ink); font-family:inherit; font-size:15px;
+}
+.opt.correct{border-color:var(--ok); background:color-mix(in srgb, var(--ok) 18%, var(--card))}
+.opt.wrong{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 18%, var(--card))}
+.progress{height:6px; background:var(--line); border-radius:4px; overflow:hidden; margin-bottom:14px}
+.progress>div{height:100%; background:var(--gold)}
+.badge{display:inline-block; background:var(--gold); color:#2a1d00; border-radius:4px; padding:4px 10px; font-size:12px; margin-left:6px}
+footer{text-align:center; font-size:12px; opacity:.6; padding:20px}
+a.link{color:var(--green2); text-decoration:underline; cursor:pointer}
+.hdrow{display:flex;align-items:center;gap:12px}
+.hearts{font-size:15px;letter-spacing:2px}
+.timerbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.timerbar>div{height:100%;background:var(--gold);transition:width .25s linear}
+.timerbar.low>div{background:var(--bad)}
+.combo{position:fixed;top:30%;left:50%;transform:translate(-50%,-50%) scale(.6);
+  font-family:'Amiri',serif;font-size:40px;color:var(--gold);opacity:0;pointer-events:none;z-index:20;
+  text-shadow:0 2px 10px rgba(0,0,0,.25);}
+.combo.show{animation:comboPop .7s ease-out forwards}
+@keyframes comboPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+.qwrap.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.opt.correct{animation:pulse .5s}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.burst span{position:absolute;top:-30px;font-size:22px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.xp{font-size:13px;opacity:.85}
+.diffpill{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700}
+.diffpill.easy{background:color-mix(in srgb, var(--ok) 20%, var(--card));color:var(--ok)}
+.diffpill.medium{background:color-mix(in srgb, var(--gold) 20%, var(--card));color:var(--gold)}
+.diffpill.hard{background:color-mix(in srgb, var(--bad) 20%, var(--card));color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>مَداريج</h1>
+  <div class="hdrow"><span class="xp" id="xpTxt"></span><span id="streakTxt"></span></div>
+</header>
+<main id="app"></main>
+<footer>دروس وQCM فمواد كتقرا بيها فالمغرب — تقدم خطوة بخطوة</footer>
+
+<script>
+const SUBJECTS = {
+  accounting: { name:"المحاسبة", icon:"📒",
+    lesson: `<h2>مبادئ المحاسبة</h2>
+    <p>المحاسبة هي تسجيل، تصنيف، وتلخيص العمليات المالية ديال مقاولة باش نعرفو وضعيتها المالية.</p>
+    <p><b>الميزانية (Bilan)</b> كتبين وضعية المقاولة فمدة معينة، وكتنقسم لـ<b>الأصول</b> (Actif: شي حاجة كتملكها المقاولة) و<b>الخصوم</b> (Passif: ديون وحقوق الملاك).</p>
+    <p>القاعدة الأساسية: <b>الأصول = الخصوم</b>. كل عملية مالية كتأثر على الأقل فحسابين، وهاد المبدأ سميتو <b>القيد المزدوج</b>.</p>
+    <p>الحساب "مدين" (Débit) كيزيد فالأصول والمصاريف، و"دائن" (Crédit) كيزيد فالخصوم والمداخيل.</p>`,
+    qs:[
+      {q:"شنو هي القاعدة الأساسية فالميزانية؟", o:["الأصول = الخصوم","الأصول > الخصوم","الخصوم = صفر"], a:0, diff:'easy'},
+      {q:"كيفاش كيتسمى تسجيل كل عملية فحسابين على الأقل؟", o:["القيد الفردي","القيد المزدوج","القيد الثلاثي"], a:1, diff:'easy'},
+      {q:"الأصول (Actif) كتمثل:", o:["ديون المقاولة","شي حاجة كتملكها المقاولة","مصاريف العمال فقط"], a:1, diff:'easy'},
+      {q:"'مدين' (Débit) كيزيد ف:", o:["الخصوم والمداخيل","الأصول والمصاريف","لا شيء منهما"], a:1, diff:'easy'},
+      {q:"الميزانية كتبين:", o:["وضعية المقاولة المالية فمدة معينة","لائحة الزبناء","برنامج العمل السنوي"], a:0, diff:'easy'},
+      {q:"الحساب 'دائن' (Crédit) كيزيد ف:", o:["المداخيل والخصوم","الأصول والمصاريف","لا حاجة منهما"], a:0, diff:'medium'},
+      {q:"الجرد اللي كيتصاوب فآخر السنة سميتو:", o:["الجرد","الفاتورة","الشيك"], a:0, diff:'medium'},
+      {q:"الـ TVA هي ضريبة على:", o:["الدخل الشخصي","القيمة المضافة","الملكية العقارية"], a:1, diff:'medium'},
+      {q:"المخزون (Stock) كيدخل ف:", o:["الأصول","الخصوم","لا حاجة منهما"], a:0, diff:'medium'},
+      {q:"الفرق بين الأصول والخصوم كيسمى:", o:["رأس المال","الفاتورة","الجرد"], a:0, diff:'medium'},
+      {q:"دفتر اليومية (Journal) كيستعمل باش:", o:["نسجلو العمليات بترتيب زمني","نرسمو الميزانية فقط","نحسبو الضريبة فقط"], a:0, diff:'hard'},
+      {q:"الإهتلاك (Amortissement) كيعبر على:", o:["نقص قيمة الأصل الثابت مع الوقت","زيادة فالأرباح","دين على المقاولة"], a:0, diff:'hard'},
+      {q:"نتيجة السنة المالية كتبان ف:", o:["حساب العمليات (CPC)","دفتر الصندوق فقط","لائحة الأثمنة"], a:0, diff:'hard'},
+      {q:"إلا كانت الأصول 50000 درهم والخصوم 30000 درهم، رأس المال هو:", o:["20000 درهم","80000 درهم","30000 درهم"], a:0, diff:'hard'},
+      {q:"إلا كانت المداخيل 120000 والمصاريف 95000، النتيجة هي:", o:["ربح 25000","خسارة 25000","ربح 95000"], a:0, diff:'hard'},
+      {q:"الشيك هو وسيلة أداء بين:", o:["البنك والزبون فقط","المدين والدائن","الدولة والمقاولات فقط"], a:1, diff:'easy'},
+      {q:"الفاتورة (Facture) كتثبت:", o:["عملية بيع أو شراء","عقد الشغل","محضر اجتماع"], a:0, diff:'easy'},
+      {q:"حساب 'الزبناء' (Clients) كيدخل ف:", o:["الأصول","الخصوم","لا حاجة"], a:0, diff:'medium'},
+      {q:"حساب 'الموردين' (Fournisseurs) كيدخل ف:", o:["الأصول","الخصوم","رأس المال"], a:1, diff:'medium'},
+      {q:"إلا كان رأس المال 40000 والخصوم الأخرى 25000، مجموع الأصول هو:", o:["65000","15000","40000"], a:0, diff:'hard'},
+      {q:"السند لأمر (Billet à ordre) هو:", o:["تعهد كتابي بأداء مبلغ فأجل معين","نوع ضريبة","دفتر محاسبي"], a:0, diff:'easy'},
+      {q:"حساب 'البنك' كيدخل ف:", o:["الأصول","الخصوم","المصاريف"], a:0, diff:'easy'},
+      {q:"الإقفال السنوي للحسابات كيتم فنهاية:", o:["السنة المالية","كل أسبوع","كل شهر فقط"], a:0, diff:'medium'},
+      {q:"الفرق بين الثمن بدون ضريبة والثمن بالضريبة هو:", o:["مبلغ TVA","الخصم التجاري","رأس المال"], a:0, diff:'medium'},
+      {q:"إلا كان ثمن سلعة بدون ضريبة 1000 درهم ونسبة TVA 20%، الثمن شامل الضريبة هو:", o:["1200 درهم","1020 درهم","800 درهم"], a:0, diff:'hard'},
+    ]},
+  law: { name:"القانون", icon:"⚖️",
+    lesson: `<h2>مدخل للقانون</h2>
+    <p>القانون هو مجموعة القواعد اللي كتنظم العلاقات بين الناس وبين الدولة، وكيكون ملزم بقوة السلطة العامة.</p>
+    <p><b>القانون العام</b> كينظم علاقة الدولة بالمواطنين (دستوري، إداري، جنائي)، و<b>القانون الخاص</b> كينظم علاقة الأفراد فيما بينهم (مدني، تجاري).</p>
+    <p>مصادر القانون فالمغرب: <b>الدستور</b> فالقمة، من بعد <b>القوانين</b> (كيصوت عليها البرلمان)، من بعد <b>المراسيم والقرارات</b> التنظيمية.</p>
+    <p><b>العقد</b> هو اتفاق بين طرفين ولا كثر كيولد التزامات متبادلة، وخاصو يكون فيه رضا، أهلية، ومحل مشروع.</p>`,
+    qs:[
+      {q:"القانون العام كينظم:", o:["علاقة الأفراد فيما بينهم","علاقة الدولة بالمواطنين","علاقة المقاولات بالبنوك فقط"], a:1, diff:'easy'},
+      {q:"أعلى مصدر للقانون فالمغرب هو:", o:["المرسوم","الدستور","القرار الإداري"], a:1, diff:'easy'},
+      {q:"العقد كيحتاج باش يكون صحيح:", o:["رضا، أهلية، ومحل مشروع","شهود فقط","طابع بريدي"], a:0, diff:'easy'},
+      {q:"القانون المدني كيدخل تحت:", o:["القانون العام","القانون الخاص","القانون الدولي"], a:1, diff:'easy'},
+      {q:"شكون كيصوت على القوانين فالمغرب؟", o:["البرلمان","المحكمة الدستورية","العمالة"], a:0, diff:'easy'},
+      {q:"الشخص المعنوي مثال عليه:", o:["إنسان","شركة","حيوان أليف"], a:1, diff:'medium'},
+      {q:"سن الرشد القانوني بالمغرب هو:", o:["16 سنة","18 سنة","21 سنة"], a:1, diff:'medium'},
+      {q:"المحكمة الابتدائية كتبت فالقضايا:", o:["فأول درجة","فالاستئناف فقط","الدستورية فقط"], a:0, diff:'medium'},
+      {q:"القاضي كيطبق القانون بصفة:", o:["مستقلة ونزيهة","حسب رأي الوزير","حسب رغبة الأطراف"], a:0, diff:'medium'},
+      {q:"الاستئناف كيدار باش:", o:["نراجعو حكم محكمة أدنى","نبدأو قضية جديدة من الصفر","نلغيو القانون"], a:0, diff:'medium'},
+      {q:"القانون الجنائي كيهتم بـ:", o:["الجرائم والعقوبات","عقود البيع فقط","تنظيم الشركات فقط"], a:0, diff:'hard'},
+      {q:"الأهلية القانونية الكاملة كتبدا عادة مع:", o:["سن الرشد","الزواج فقط","التخرج من الجامعة"], a:0, diff:'hard'},
+      {q:"النيابة العامة كتمثل:", o:["المجتمع والمصلحة العامة","المتهم فقط","المحامي فقط"], a:0, diff:'hard'},
+      {q:"مصدر الالتزام بالتعويض عن الضرر كيسمى:", o:["المسؤولية التقصيرية","العقد التجاري","القانون الدستوري"], a:0, diff:'hard'},
+      {q:"العقود كتصبح ملزمة من حيث المبدأ بمجرد:", o:["تبادل الرضا","تسجيلها عند الموثق دائما","مرور سنة كاملة"], a:0, diff:'hard'},
+      {q:"محضر الجلسة كيحرر من طرف:", o:["كاتب الضبط","المحامي","الشاهد"], a:0, diff:'easy'},
+      {q:"الطعن بالنقض كيدار أمام:", o:["محكمة النقض","المحكمة الابتدائية","الجماعة"], a:0, diff:'easy'},
+      {q:"الحجز التحفظي كيهدف لـ:", o:["ضمان حق الدائن قبل صدور الحكم","معاقبة المدين نهائيا","إلغاء الدين"], a:0, diff:'medium'},
+      {q:"الوكالة (procuration) كتسمح لـ:", o:["شخص يتصرف باسم شخص آخر","إلغاء عقد قائم","تغيير الجنسية"], a:0, diff:'medium'},
+      {q:"التقادم فالقانون كيعني:", o:["سقوط الحق بمرور الوقت","تجديد العقد تلقائيا","إلغاء المحكمة"], a:0, diff:'hard'},
+      {q:"الزواج فالمغرب كينظمو:", o:["مدونة الأسرة","القانون الجنائي","قانون الشغل"], a:0, diff:'easy'},
+      {q:"عقد الشغل كينظم العلاقة بين:", o:["الأجير والمشغل","البائع والمشتري","الدولة والمواطن فقط"], a:0, diff:'easy'},
+      {q:"الطلاق فمدونة الأسرة المغربية كيتطلب:", o:["إذن القضاء","موافقة الزوجة فقط","لا شيء"], a:0, diff:'medium'},
+      {q:"المحضر القضائي كيقوم بـ:", o:["تبليغ الأحكام وتنفيذها","الدفاع عن المتهم","التشريع"], a:0, diff:'medium'},
+      {q:"مبدأ 'الشرعية الجنائية' كيعني:", o:["لا جريمة ولا عقوبة إلا بنص قانوني","القاضي يقرر بحرية تامة","العقوبة كتطبق بأثر رجعي دائما"], a:0, diff:'hard'},
+    ]},
+  it: { name:"المعلوماتية", icon:"💻",
+    lesson: `<h2>أساسيات المعلوماتية</h2>
+    <p>الحاسوب كيخدم بمبدأ: <b>دخل (Input)</b> ← <b>معالجة (Processing)</b> ← <b>خرج (Output)</b>.</p>
+    <p><b>المعالج (CPU)</b> هو "دماغ" الحاسوب، و<b>الذاكرة الحية (RAM)</b> كتخزن المعطيات مؤقتا باش يخدم بيها المعالج بسرعة، بخلاف <b>القرص الصلب</b> اللي كيخزن بشكل دائم.</p>
+    <p>نظام التشغيل (Windows, Linux, Android) هو البرنامج اللي كيدير العلاقة بين الهاردوير والبرامج الخرين.</p>
+    <p>فالشبكات، كل جهاز عندو عنوان فريد سميتو <b>IP</b> باش يتعرف عليه فالشبكة، و<b>الراوتر</b> هو اللي كيوجه المعطيات بين الأجهزة.</p>`,
+    qs:[
+      {q:"شنو هو ترتيب خدمة الحاسوب؟", o:["خرج، دخل، معالجة","دخل، معالجة، خرج","معالجة، خرج، دخل"], a:1, diff:'easy'},
+      {q:"الذاكرة اللي كتخزن المعطيات بشكل دائم هي:", o:["RAM","CPU","القرص الصلب"], a:2, diff:'easy'},
+      {q:"نظام التشغيل كيدير العلاقة بين:", o:["الهاردوير والبرامج","الإنترنت والكهرباء فقط","الشاشة واللوحة فقط"], a:0, diff:'easy'},
+      {q:"IP هو:", o:["اسم البرنامج","عنوان فريد للجهاز فالشبكة","نوع الذاكرة"], a:1, diff:'easy'},
+      {q:"الراوتر كيدير شنو؟", o:["يوجه المعطيات بين الأجهزة","يصلح الشاشة","يشحن البطارية"], a:0, diff:'easy'},
+      {q:"منفذ USB كيستعمل باش:", o:["نوصل الأجهزة بالحاسوب","نسخن الهاردوير","نزيد الذاكرة الحية"], a:0, diff:'medium'},
+      {q:"HTML كتستعمل باش:", o:["تصميم صفحات الويب","حساب الأرقام","تشغيل الطابعة"], a:0, diff:'medium'},
+      {q:"الفيروس المعلوماتي هو:", o:["برنامج ضار كيضر الجهاز","نوع كاميرا","قطعة هاردوير"], a:0, diff:'medium'},
+      {q:"كلمة السر القوية خاصها:", o:["تكون تاريخ الميلاد","تخلط حروف وأرقام ورموز","تكون قصيرة وبسيطة"], a:1, diff:'medium'},
+      {q:"السحابة (Cloud) كتستعمل باش:", o:["نشحنو الهاتف","نخزنو المعطيات عبر الإنترنت","نصلحو الشاشة"], a:1, diff:'medium'},
+      {q:"الذكاء الاصطناعي (IA) هو:", o:["قدرة الآلة على محاكاة الذكاء البشري","نوع طابعة","برنامج محاسبة فقط"], a:0, diff:'hard'},
+      {q:"الخوارزمية (Algorithme) هي:", o:["سلسلة خطوات محددة لحل مشكل","نوع فيروس","قطعة هاردوير"], a:0, diff:'hard'},
+      {q:"لغة البرمجة Python كتستعمل بزاف ف:", o:["الذكاء الاصطناعي وتحليل البيانات","تصليح الهاردوير فقط","طباعة الأوراق فقط"], a:0, diff:'hard'},
+      {q:"الفرق بين HTTP و HTTPS هو:", o:["HTTPS مشفر وآمن أكثر","HTTP أسرع دائما","لا فرق بينهما"], a:0, diff:'hard'},
+      {q:"التشفير (Encryption) كيهدف لـ:", o:["حماية المعطيات من الوصول الغير المرخص","تسريع الإنترنت","تكبير حجم الملف"], a:0, diff:'hard'},
+      {q:"الفأرة والكيبورد كتعتبر:", o:["وحدات دخل (Input)","وحدات خرج (Output)","ذاكرة تخزين"], a:0, diff:'easy'},
+      {q:"الشاشة والطابعة كتعتبر:", o:["وحدات دخل","وحدات خرج","معالج"], a:1, diff:'easy'},
+      {q:"برنامج مضاد الفيروسات (Antivirus) كيدير:", o:["يحمي الجهاز من البرامج الضارة","يسرع الإنترنت","يكبر الذاكرة"], a:0, diff:'medium'},
+      {q:"الفرق بين Software و Hardware هو:", o:["Software برنامج وHardware قطعة مادية","لا فرق بينهما","Hardware كيبرمج Software"], a:0, diff:'medium'},
+      {q:"قاعدة البيانات (Base de données) كتستعمل باش:", o:["نخزنو وننظمو المعطيات بطريقة منظمة","نرسمو الصور فقط","نصلحو الشبكة"], a:0, diff:'hard'},
+      {q:"الفرق بين Bit و Byte هو:", o:["Byte = 8 Bits","Bit أكبر من Byte","لا فرق"], a:0, diff:'easy'},
+      {q:"الشبكة المحلية كتسمى:", o:["LAN","WAN","URL"], a:0, diff:'easy'},
+      {q:"التحديث (Update) ديال البرنامج كيهدف لـ:", o:["تحسين الأداء وسد الثغرات","حذف البرنامج","تبطيء الجهاز"], a:0, diff:'medium'},
+      {q:"الذاكرة المؤقتة ديال المتصفح (Cache) كتخزن:", o:["نسخ مؤقتة من الصفحات لتسريع التصفح","كلمات السر فقط","الفيروسات"], a:0, diff:'medium'},
+      {q:"بروتوكول FTP كيستعمل باش:", o:["ننقلو الملفات بين الأجهزة عبر الشبكة","نرسلو الإيميلات فقط","نتصفحو مواقع الويب فقط"], a:0, diff:'hard'},
+    ]},
+  economy: { name:"الاقتصاد والتدبير", icon:"📈",
+    lesson: `<h2>مبادئ الاقتصاد والتدبير</h2>
+    <p>الاقتصاد كيدرس كيفاش المجتمع كيدبر الموارد المحدودة باش يلبي الحاجيات.</p>
+    <p><b>العرض والطلب</b>: إلا زاد الطلب وبقا العرض ثابت، الثمن كيزيد؛ إلا زاد العرض وبقا الطلب ثابت، الثمن كينقص.</p>
+    <p><b>التضخم (Inflation)</b> هو ارتفاع عام ومستمر فالأثمنة، كيخلي القدرة الشرائية تنقص.</p>
+    <p><b>الناتج الداخلي الخام (PIB)</b> كيقيس قيمة كل السلع والخدمات اللي نتجات فبلد خلال سنة.</p>
+    <p>فالتدبير، <b>السوق</b> هو الفضاء اللي فيه كيتلاقاو البائعين والمشترين.</p>`,
+    qs:[
+      {q:"إلا زاد الطلب على سلعة وبقا العرض ثابت، الثمن:", o:["كينقص","كيزيد","كيبقى ثابت"], a:1, diff:'easy'},
+      {q:"التضخم (Inflation) هو:", o:["نقص فالأثمنة","ثبات فالأثمنة","ارتفاع عام ومستمر فالأثمنة"], a:2, diff:'easy'},
+      {q:"الناتج الداخلي الخام (PIB) كيقيس:", o:["عدد السكان","قيمة السلع والخدمات فبلد خلال سنة","عدد الشركات"], a:1, diff:'easy'},
+      {q:"السوق هو:", o:["مبنى حكومي","بنك مركزي","فضاء التقاء البائعين والمشترين"], a:2, diff:'easy'},
+      {q:"إلا زاد العرض وبقا الطلب ثابت، الثمن:", o:["كيزيد","كينقص","كيبقى ثابت"], a:1, diff:'easy'},
+      {q:"البنك المركزي كيدير:", o:["بيع الخضرة","السياسة النقدية للبلد","تدريس الطلبة"], a:1, diff:'medium'},
+      {q:"PME كترمز لـ:", o:["مقاولة صغرى ومتوسطة","ضريبة القيمة المضافة","الناتج الداخلي الخام"], a:0, diff:'medium'},
+      {q:"الميزانية العامة للدولة كتحتوي:", o:["لائحة الموظفين فقط","مداخيل ومصاريف الدولة","قائمة المقاولات"], a:1, diff:'medium'},
+      {q:"البطالة هي:", o:["نسبة المتقاعدين","نسبة الأطفال","نسبة الباحثين عن الشغل اللي ما لقاوهش"], a:2, diff:'medium'},
+      {q:"التنافسية الاقتصادية كتعتمد بالخصوص على:", o:["اللون والحجم","الجودة والثمن","الشهرة فقط"], a:1, diff:'medium'},
+      {q:"البورصة هي:", o:["سوق لتداول الأسهم والسندات","بنك تجاري","مؤسسة ضريبية"], a:0, diff:'hard'},
+      {q:"الاستثمار الأجنبي المباشر كيرمز له بـ:", o:["IDE","PIB","TVA"], a:0, diff:'hard'},
+      {q:"عجز الميزانية كيعني:", o:["المصاريف العمومية أكثر من المداخيل","المداخيل أكثر من المصاريف","توازن تام"], a:0, diff:'hard'},
+      {q:"التنمية المستدامة كتوازن بين:", o:["الاقتصاد والمجتمع والبيئة","الثمن والجودة فقط","العرض والطلب فقط"], a:0, diff:'hard'},
+      {q:"إلا زاد الطلب والعرض فنفس الوقت وبنفس النسبة، الثمن:", o:["يبقى تقريبا ثابت","كيزيد بزاف","كينقص بزاف"], a:0, diff:'hard'},
+      {q:"المقاولة الذاتية (Auto-entrepreneur) كتسمح بـ:", o:["تسجيل نشاط فردي بإجراءات مبسطة","تأسيس شركة مساهمة كبرى","الإعفاء الكامل من كل الضرائب"], a:0, diff:'easy'},
+      {q:"رأس المال الاجتماعي للشركة هو:", o:["المبلغ اللي قدمو الشركاء عند التأسيس","أرباح السنة الحالية","ديون الشركة"], a:0, diff:'easy'},
+      {q:"المنافسة الكاملة كتميزها:", o:["عدد كبير من البائعين والمشترين بلا تحكم فالثمن","بائع واحد كيتحكم فالسوق","غياب أي تبادل"], a:0, diff:'medium'},
+      {q:"الاحتكار (Monopole) يعني:", o:["بائع واحد كيتحكم فالسوق","منافسة حرة تامة","توازن العرض والطلب"], a:0, diff:'medium'},
+      {q:"الهدف الرئيسي للتسويق (Marketing) هو:", o:["فهم حاجيات الزبون وتلبيتها","تخفيض الأجور فقط","زيادة الضرائب"], a:0, diff:'hard'},
+      {q:"الضريبة على الدخل (IR) كتفرض على:", o:["دخل الأشخاص الطبيعيين","أرباح الشركات فقط","القيمة المضافة فقط"], a:0, diff:'easy'},
+      {q:"الضريبة على الشركات (IS) كتفرض على:", o:["أرباح الشركات","دخل الموظفين فقط","الاستهلاك فقط"], a:0, diff:'easy'},
+      {q:"التجارة الخارجية كتهم:", o:["الصادرات والواردات","التجارة داخل البلد فقط","الإنتاج الفلاحي فقط"], a:0, diff:'medium'},
+      {q:"العرض الكلي والطلب الكلي كيهمو:", o:["الاقتصاد الكلي (Macroéconomie)","مقاولة واحدة فقط","أسرة واحدة فقط"], a:0, diff:'medium'},
+      {q:"ميزان الأداءات كيسجل:", o:["المعاملات المالية بين بلد والعالم الخارجي","ميزانية أسرة واحدة","أرباح شركة واحدة"], a:0, diff:'hard'},
+    ]},
+  culture: { name:"الثقافة العامة", icon:"🌍",
+    lesson: `<h2>الثقافة العامة</h2>
+    <p>الثقافة العامة كتهم معلومات أساسية على البلاد، المؤسسات، والتاريخ - كتطلب بزاف فمباريات التوظيف بالمغرب.</p>
+    <p>المغرب نظامو <b>ملكية دستورية</b>، العاصمة <b>الرباط</b>، وعدد الجهات 12.</p>
+    <p>البرلمان المغربي كيتكون من غرفتين: <b>مجلس النواب</b> و<b>مجلس المستشارين</b>.</p>
+    <p>عيد الاستقلال كيصادف 18 نونبر، وعيد العرش 30 يوليوز.</p>`,
+    qs:[
+      {q:"العاصمة الإدارية للمغرب هي:", o:["الدار البيضاء","الرباط","مراكش"], a:1, diff:'easy'},
+      {q:"نظام الحكم بالمغرب هو:", o:["جمهورية","ملكية دستورية","إمارة"], a:1, diff:'easy'},
+      {q:"البرلمان المغربي كيتكون من:", o:["غرفة واحدة","غرفتين","3 غرف"], a:1, diff:'easy'},
+      {q:"عيد الاستقلال المغربي كيصادف:", o:["18 نونبر","20 غشت","30 يوليوز"], a:0, diff:'easy'},
+      {q:"عيد العرش كيصادف:", o:["6 نونبر","30 يوليوز","3 مارس"], a:1, diff:'easy'},
+      {q:"عدد جهات المملكة المغربية هو:", o:["10","12","16"], a:1, diff:'medium'},
+      {q:"العملة الرسمية للمغرب هي:", o:["الدرهم","الدينار","الريال"], a:0, diff:'medium'},
+      {q:"أطول نهر بالمغرب هو:", o:["نهر أم الربيع","نهر ملوية","نهر سبو"], a:1, diff:'medium'},
+      {q:"اللغتان الرسميتان للمغرب هما:", o:["العربية والإنجليزية","العربية والأمازيغية","الفرنسية والإسبانية"], a:1, diff:'medium'},
+      {q:"المسيرة الخضراء وقعات سنة:", o:["1975","1999","1956"], a:0, diff:'medium'},
+      {q:"أكبر مدينة من حيث عدد السكان بالمغرب هي:", o:["الدار البيضاء","الرباط","فاس"], a:0, diff:'hard'},
+      {q:"جبل توبقال، أعلى قمة بشمال إفريقيا، كاين ف:", o:["جبال الأطلس الكبير","جبال الريف","جبال الأطلس المتوسط"], a:0, diff:'hard'},
+      {q:"دستور المغرب الحالي صادق عليه الشعب سنة:", o:["2011","1996","1962"], a:0, diff:'hard'},
+      {q:"المجلس الأعلى للسلطة القضائية كيسهر على:", o:["استقلالية القضاء","تسيير الجماعات المحلية","الشؤون الدينية فقط"], a:0, diff:'hard'},
+      {q:"منظمة الاتحاد الإفريقي عاد المغرب لها سنة:", o:["2017","2000","1990"], a:0, diff:'hard'},
+      {q:"محمد السادس اعتلى العرش سنة:", o:["1999","1975","2011"], a:0, diff:'easy'},
+      {q:"اللغة الرسمية الأولى بالمغرب هي:", o:["العربية","الفرنسية","الإسبانية"], a:0, diff:'easy'},
+      {q:"مدينة شفشاون معروفة بـ:", o:["لونها الأزرق","شواطئها فقط","الصحراء"], a:0, diff:'medium'},
+      {q:"جامع القرويين كاين فمدينة:", o:["فاس","مكناس","تطوان"], a:0, diff:'medium'},
+      {q:"المغرب كيتوصل بالمحيط الأطلسي والبحر الـ:", o:["الأبيض المتوسط","الأحمر","الأسود"], a:0, diff:'hard'},
+      {q:"أكبر صحراء فالعالم القريبة من المغرب هي:", o:["الصحراء الكبرى","صحراء كلاهاري","صحراء جوبي"], a:0, diff:'easy'},
+      {q:"المغرب عضو فـ:", o:["جامعة الدول العربية","الاتحاد الأوروبي","الناتو"], a:0, diff:'easy'},
+      {q:"ساحة جامع الفنا كاينة فمدينة:", o:["مراكش","فاس","أكادير"], a:0, diff:'medium'},
+      {q:"لقب 'أمير المؤمنين' فالمغرب كيحمله:", o:["الملك","رئيس الحكومة","رئيس البرلمان"], a:0, diff:'medium'},
+      {q:"تأسست الدولة العلوية بالمغرب فالقرن:", o:["17","20","12"], a:0, diff:'hard'},
+    ]},
+};
+
+const KEY = "madarij_progress_v1";
+function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+let progress = loadP();
+if(!progress.badges) progress.badges = [];
+if(!progress.lastDay) progress.lastDay = null;
+if(!progress.streak) progress.streak = 0;
+if(!progress.xp) progress.xp = 0;
+function levelOf(xp){ return Math.floor(xp/60)+1; }
+function addXP(n){ progress.xp += n; saveP(progress); renderXP(); }
+function vibe(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
+
+function today(){ return new Date().toISOString().slice(0,10); }
+function bumpStreak(){
+  const t = today();
+  if(progress.lastDay === t) return;
+  const y = new Date(Date.now()-86400000).toISOString().slice(0,10);
+  progress.streak = (progress.lastDay === y) ? progress.streak+1 : 1;
+  progress.lastDay = t;
+  saveP(progress);
+}
+function awardBadge(id, label){
+  if(!progress.badges.includes(id)){
+    progress.badges.push(id); saveP(progress);
+    return label;
+  }
+  return null;
+}
+
+const app = document.getElementById("app");
+const streakTxt = document.getElementById("streakTxt");
+const xpTxt = document.getElementById("xpTxt");
+function renderStreak(){ streakTxt.textContent = progress.streak ? `🔥 ${progress.streak} يوم` : ""; }
+function renderXP(){ xpTxt.textContent = `⭐ مستوى ${levelOf(progress.xp)}`; }
+renderStreak(); renderXP();
+
+function home(){
+  app.innerHTML = "";
+  const top = document.createElement("div"); top.className="topbar";
+  const bestScores = Object.keys(SUBJECTS).map(k=>progress[k+"_best"]||0);
+  const totalBadges = progress.badges.length;
+  top.innerHTML = `<span class="pill">النقط: <b>${bestScores.reduce((a,b)=>a+b,0)}</b></span>
+                    <span class="pill">الشواهد: <b>${totalBadges}</b></span>`;
+  app.appendChild(top);
+
+  const challengeBtn = document.createElement("div");
+  challengeBtn.className="card"; challengeBtn.style.marginBottom="14px";
+  challengeBtn.innerHTML = `<h3>🎯 تحدي اليوم</h3><p>${Object.keys(SUBJECTS).length*2} أسئلة مختلطة من كل المواد</p>`;
+  challengeBtn.onclick = ()=>startQuiz("daily");
+  app.appendChild(challengeBtn);
+
+  const grid = document.createElement("div"); grid.className="grid";
+  for(const key in SUBJECTS){
+    const s = SUBJECTS[key];
+    const best = progress[key+"_best"];
+    const c = document.createElement("div"); c.className="card";
+    c.innerHTML = `<h3>${s.icon} ${s.name}</h3><p>${best? "أحسن نتيجة: "+best+" نقطة" : "ابدا الدرس"}</p>`;
+    c.onclick = ()=>showLesson(key);
+    grid.appendChild(c);
+  }
+  app.appendChild(grid);
+
+  if(progress.badges.length){
+    const b = document.createElement("div"); b.style.marginTop="18px";
+    b.innerHTML = "<p>الشواهد ديالك: " + progress.badges.map(id=>`<span class="badge">${badgeLabel(id)}</span>`).join("") + "</p>";
+    app.appendChild(b);
+  }
+}
+function badgeLabel(id){
+  const map = {accounting:"محاسبة 💯", law:"قانون 💯", it:"معلوماتية 💯", economy:"اقتصاد 💯", culture:"ثقافة عامة 💯", streak3:"3 أيام متتالية", daily:"تحدي اليوم"};
+  return map[id] || id;
+}
+
+function showLesson(key){
+  const s = SUBJECTS[key];
+  app.innerHTML = `<div class="lesson">${s.lesson}</div>
+    <div class="row">
+      <button id="toQuiz">بدا الأسئلة (${s.qs.length})</button>
+      <button class="ghost" id="back">رجوع</button>
+    </div>`;
+  document.getElementById("toQuiz").onclick = ()=>startQuiz(key);
+  document.getElementById("back").onclick = home;
+}
+
+const TIME_LIMIT = 15, MAX_LIVES = 3;
+function shuffle(a){ a = [...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startQuiz(key){
+  let qs;
+  const diffRank = {easy:0, medium:1, hard:2};
+  if(key === "daily"){
+    qs = [];
+    for(const k in SUBJECTS){ qs.push(...shuffle(SUBJECTS[k].qs).slice(0,2).map(q=>({...q, subj:SUBJECTS[k].name}))); }
+    qs = shuffle(qs);
+  } else {
+    qs = SUBJECTS[key].qs.map(q=>({...q, subj:SUBJECTS[key].name}));
+    qs.sort((a,b)=>diffRank[a.diff]-diffRank[b.diff]);
+  }
+  let i=0, score=0, lives=MAX_LIVES, combo=0, timer=null;
+  function heartsHTML(){ return "❤️".repeat(lives) + "🖤".repeat(MAX_LIVES-lives); }
+  function popCombo(n){
+    const c = document.createElement("div"); c.className="combo show"; c.textContent = `🔥 كومبو x${n}`;
+    document.body.appendChild(c); setTimeout(()=>c.remove(), 700);
+  }
+  function confetti(){
+    const b = document.createElement("div"); b.className="burst";
+    const emo = ["🎉","✨","⭐","🏆"];
+    for(let k=0;k<18;k++){
+      const s = document.createElement("span");
+      s.textContent = emo[k%emo.length];
+      s.style.left = Math.random()*100+"vw";
+      s.style.animationDelay = (Math.random()*0.5)+"s";
+      b.appendChild(s);
+    }
+    document.body.appendChild(b); setTimeout(()=>b.remove(), 2600);
+  }
+  function renderQ(){
+    const q = qs[i];
+    app.innerHTML = `<div class="progress"><div style="width:${(i/qs.length)*100}%"></div></div>
+      <div class="hdrow" style="justify-content:space-between;margin-bottom:8px">
+        <span class="hearts">${heartsHTML()}</span>
+        <span class="diffpill ${q.diff}">${{easy:"سهل",medium:"متوسط",hard:"صعب"}[q.diff]||""}</span>
+        <span style="font-size:13px;opacity:.7">${q.subj} — ${i+1}/${qs.length}</span>
+      </div>
+      <div class="timerbar"><div id="tbar" style="width:100%"></div></div>
+      <div class="qwrap" id="qwrap">
+        <h3>${q.q}</h3>
+        <div id="opts"></div>
+      </div>`;
+    const wrap = document.getElementById("opts");
+    const tbar = document.getElementById("tbar");
+    const tbarWrap = tbar.parentElement;
+    let t = TIME_LIMIT*10;
+    function tick(){
+      t--;
+      const pct = (t/(TIME_LIMIT*10))*100;
+      tbar.style.width = pct+"%";
+      tbarWrap.classList.toggle("low", pct < 30);
+      if(t<=0){ clearInterval(timer); answer(-1); }
+    }
+    timer = setInterval(tick, 100);
+    function answer(idx){
+      clearInterval(timer);
+      [...wrap.children].forEach(x=>x.onclick=null);
+      const qwrap = document.getElementById("qwrap");
+      if(idx === q.a){
+        wrap.children[idx].classList.add("correct");
+        combo++; vibe(30);
+        const bonus = 1 + Math.min(combo-1, 3);
+        score += bonus;
+        if(combo >= 2) popCombo(combo);
+      } else {
+        if(idx>=0) wrap.children[idx].classList.add("wrong");
+        wrap.children[q.a].classList.add("correct");
+        combo = 0; lives--; vibe([40,60,40]);
+        qwrap.classList.add("shake"); setTimeout(()=>qwrap.classList.remove("shake"), 400);
+      }
+      setTimeout(()=>{
+        i++;
+        if(lives<=0 || i>=qs.length) finish(); else renderQ();
+      }, 850);
+    }
+    q.o.forEach((opt, idx)=>{
+      const b = document.createElement("button"); b.className="opt"; b.textContent = opt;
+      b.onclick = ()=>answer(idx);
+      wrap.appendChild(b);
+    });
+  }
+  function finish(){
+    bumpStreak(); renderStreak();
+    const maxScore = qs.length*4;
+    addXP(score);
+    const failed = lives<=0;
+    let newBadge = null;
+    if(key!=="daily" && !failed){
+      progress[key+"_best"] = Math.max(progress[key+"_best"]||0, score);
+      saveP(progress);
+      if(i>=qs.length) newBadge = awardBadge(key, badgeLabel(key));
+    } else if(key==="daily" && !failed && i>=qs.length){
+      newBadge = awardBadge("daily", badgeLabel("daily"));
+    }
+    if(progress.streak === 3) awardBadge("streak3", badgeLabel("streak3"));
+    if(!failed && score >= maxScore*0.8) confetti();
+    app.innerHTML = `<div class="lesson" style="text-align:center">
+      <h2>${failed? "خلصو القلوب 💔" : "نتيجتك: "+score+" نقطة"}</h2>
+      <p>${failed? "ما كاين مشكل، عاود الكرة وركز شوية فالوقت!" : score>=maxScore*0.8 ? "قوي بزاف، باقي عندك فورمة! 🏆" : "مزيان، كمل تقرا وغادي تزداد!"}</p>
+      ${newBadge? `<p><span class="badge">شهادة جديدة: ${newBadge}</span></p>` : ""}
+      <div class="row" style="justify-content:center">
+        <button id="retry">عاود من جديد</button>
+        <button class="ghost" id="home2">الصفحة الرئيسية</button>
+      </div>
+    </div>`;
+    document.getElementById("retry").onclick = ()=>startQuiz(key);
+    document.getElementById("home2").onclick = home;
+  }
+  renderQ();
+}
+
+home();
+</script>
+</body>
+</html>
